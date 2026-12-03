@@ -4,7 +4,7 @@
     "name": "Sale Product Set Layout",
     "summary": "Insert product sets (bills of materials) into quotations as a section, "
     "choose per set how prices are printed and hide lines in reports",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sales",
     "author": "Biricon IT Services GmbH",
     "website": "https://github.com/Alex0176/odoo-sale-product-set-layout",

@@ -7,6 +7,10 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form" />
         <field name="arch" type="xml">
+            <!-- Section totals in the form are summed over the loaded page only: load all lines of a quotation. -->
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="limit">500</attribute>
+            </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
                 <field name="hide_in_report" optional="show" invisible="display_type" />
             </xpath>

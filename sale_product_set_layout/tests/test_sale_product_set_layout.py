@@ -180,3 +180,23 @@ class TestSaleProductSetLayout(TransactionCase):
         wiz = self.env["account.product.set.wizard"].create({"move_id": invoice.id, "product_set_id": self.pset.id})
         with self.assertRaises(UserError):
             wiz.add_set()
+
+
+@tagged("post_install", "-at_install")
+class TestLineListLimit(TransactionCase):
+    """The form sums section totals over the loaded page only, so the line lists must load every line."""
+
+    def _list_limit(self, model, field_name):
+        from lxml import etree
+
+        arch = self.env[model].get_view(view_type="form")["arch"]
+        tree = etree.fromstring(arch)
+        nodes = tree.xpath("//field[@name='%s']/list" % field_name)
+        self.assertTrue(nodes, "line list not found in the %s form" % model)
+        return int(nodes[0].get("limit") or 0)
+
+    def test_quotation_lines_load_all_lines(self):
+        self.assertGreaterEqual(self._list_limit("sale.order", "order_line"), 500)
+
+    def test_invoice_lines_load_all_lines(self):
+        self.assertGreaterEqual(self._list_limit("account.move", "invoice_line_ids"), 500)
